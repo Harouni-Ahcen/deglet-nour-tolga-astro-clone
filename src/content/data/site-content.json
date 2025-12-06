@@ -1,0 +1,53 @@
+{
+  "header": {
+    "nav": {
+      "leftLink": {
+        "text": "Qui somme nous",
+        "url": "/association-deglet-nour"
+      },
+      "rightLink": {
+        "text": "Contactez-nous",
+        "url": "/contactez-nous"
+      }
+    }
+  },
+  "hero": {
+    "title": "DEGLET NOUR",
+    "subtitle": "DE TOLGA",
+    "description": "Au cœur des oasis du Ziban, Deglet Nour de Tolga incarne l'âme du Sahara algérien : une datte d'exception, reconnue et protégée par son Indication Géographique.",
+    "backgroundVideo": "/videos/background.mp4"
+  },
+  "sections": [
+    {
+      "id": "reine-des-dattes",
+      "heading": "La reine des dattes algériennes",
+      "content": "Symbole de douceur et de raffinement, la Deglet Nour de Tolga se distingue par sa chair fondante, sa robe dorée et translucide, et son goût unique mêlant miel et caramel. Récoltée à la main selon un savoir-faire ancestral, elle incarne l'excellence du palmier-dattier algérien. Naturelle, nutritive et généreuse, elle est appréciée dans le monde entier pour sa qualité exceptionnelle et sa richesse en fibres, minéraux et énergie."
+    },
+    {
+      "id": "secret-du-ziban",
+      "heading": "Le secret du Ziban",
+      "content": "C'est dans les oasis de Tolga, au cœur des Ziban, que naît la Deglet Nour de légende. Le climat aride tempéré, les sols gypso-calcaires dits deb-deb, et les eaux douces des nappes sahariennes offrent des conditions uniques à cette variété d'exception. Ici, chaque datte porte la trace de son origine : un équilibre parfait entre la chaleur du Sahara, la pureté de l'eau et la patience des hommes qui cultivent ce joyau du désert.",
+      "backgroundImage": "/images/tolga-biskra.webp"
+    },
+    {
+      "id": "indication-geographique",
+      "heading": "L'Indication Géographique",
+      "subheading": "Un gage d'authenticité et de fierté",
+      "content": "Depuis 2016, la Deglet Nour de Tolga bénéficie d'une Indication Géographique (IG) reconnue par l'État algérien. Ce signe officiel protège son origine, garantit sa qualité et préserve les pratiques traditionnelles qui en font un produit unique. L'IG valorise le travail collectif des producteurs de Tolga et assure aux consommateurs, en Algérie comme à l'international, une datte authentique, issue du véritable terroir des Ziban.",
+      "image": "/images/carte-ig.webp",
+      "imageAlt": "Carte de Biskra avec indication géographique, Algérie."
+    }
+  ],
+  "footer": {
+    "logo": "/images/logo-negatif.webp",
+    "association": {
+      "title": "L'association pour la valorisation et la protection de la dénomination datte Deglet Nour",
+      "address": "B.P. 635 Biskra RP, rue des frères Djezzar, Wilaya de Biskra, Algérie."
+    },
+    "credits": {
+      "text": "Ce site web a été développé dans le cadre du programme d'appui de l'Organisation Mondiale de la Propriété Intellectuelle (OMPI) au développement des marques collectives et des indications géographiques (IG) en Algérie.",
+      "logo": "/images/wipo-logo.webp"
+    },
+    "copyright": "Powred by Rama Agency | Copyright © 2025"
+  }
+}

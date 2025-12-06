@@ -1,16 +1,592 @@
 ---
+import '../styles/global.css';
+import siteContent from '../content/data/site-content.json';
 
+const { header, hero, sections, footer } = siteContent;
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Découvrez la Deglet Nour de Tolga, la datte d'exception des Ziban. Goût unique, IG protégée, savourez ce trésor algérien." />
+    <title>Deglet Nour Tolga : Dattes Authentiques et Raffinées</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="header">
+      <div class="header-container">
+        <a href={header.nav.leftLink.url} class="header-link">
+          {header.nav.leftLink.text}
+        </a>
+        <a href="/" class="header-logo">
+          <img src="/images/logo.webp" alt="Deglet Nour Logo" width="140" height="109" />
+        </a>
+        <a href={header.nav.rightLink.url} class="header-link">
+          {header.nav.rightLink.text}
+        </a>
+      </div>
+    </header>
+
+    <!-- Hero Section with Video Background -->
+    <section class="hero">
+      <video 
+        class="hero-video" 
+        autoplay 
+        muted 
+        loop 
+        playsinline
+        poster="/images/tolga-biskra.webp"
+      >
+        <source src={hero.backgroundVideo} type="video/mp4" />
+      </video>
+      <div class="hero-overlay"></div>
+      <div class="hero-content fade-in-up">
+        <div class="spacer"></div>
+        <h1 class="hero-title">{hero.title}</h1>
+        <h2 class="hero-subtitle">{hero.subtitle}</h2>
+        <h3 class="hero-description">{hero.description}</h3>
+      </div>
+      <svg class="hero-shape" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" preserveAspectRatio="none">
+        <path d="M500,97C126.7,96.3,0.8,19.8,0,0v100l1000,0V1C1000,19.4,873.3,97.8,500,97z"></path>
+      </svg>
+    </section>
+
+    <!-- Section: La reine des dattes algériennes -->
+    <section class="section section-beige">
+      <div class="section-content">
+        <h2 class="section-heading fade-in-up">{sections[0].heading}</h2>
+        <div class="section-text fade-in-up">
+          <p>{sections[0].content}</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Video Embed Section -->
+    <section class="section section-beige section-video">
+      <div class="video-container">
+        <div class="video-frame fade-in-up">
+          <iframe 
+            loading="lazy" 
+            title="Gumlet video player" 
+            src="https://play.gumlet.io/embed/691110d2ce77a2ba2f02f736" 
+            allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen"
+          ></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section: Le secret du Ziban -->
+    <section class="section section-image-bg">
+      <svg class="section-shape-top" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" preserveAspectRatio="none">
+        <path d="M500,97C126.7,96.3,0.8,19.8,0,0v100l1000,0V1C1000,19.4,873.3,97.8,500,97z"></path>
+      </svg>
+      <div class="section-content">
+        <h2 class="section-heading section-heading-white fade-in-up">{sections[1].heading}</h2>
+        <div class="section-text section-text-white fade-in-up">
+          <p>{sections[1].content}</p>
+        </div>
+      </div>
+      <svg class="section-shape-bottom" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" preserveAspectRatio="none">
+        <path d="M500,97C126.7,96.3,0.8,19.8,0,0v100l1000,0V1C1000,19.4,873.3,97.8,500,97z"></path>
+      </svg>
+    </section>
+
+    <!-- Section: Indication Géographique -->
+    <section class="section section-beige">
+      <div class="section-content">
+        <h2 class="section-heading fade-in-up">{sections[2].heading}</h2>
+        <div class="divider fade-in-up"></div>
+        <h3 class="section-subheading">{sections[2].subheading}</h3>
+        <div class="section-text fade-in-up">
+          <p>{sections[2].content}</p>
+        </div>
+        <div class="section-image fade-in-up">
+          <img 
+            src={sections[2].image} 
+            alt={sections[2].imageAlt}
+            width="800"
+            height="713"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <svg class="footer-shape-top" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" preserveAspectRatio="none">
+        <path d="M500,97C126.7,96.3,0.8,19.8,0,0v100l1000,0V1C1000,19.4,873.3,97.8,500,97z"></path>
+      </svg>
+      <div class="footer-content">
+        <div class="footer-logo">
+          <img 
+            src={footer.logo} 
+            alt="Deglet Nour Logo"
+            width="256"
+            height="300"
+            loading="lazy"
+          />
+        </div>
+        <div class="footer-association">
+          <p class="footer-title">{footer.association.title}</p>
+          <p class="footer-address">{footer.association.address}</p>
+        </div>
+        <div class="footer-credits">
+          <p>{footer.credits.text}</p>
+        </div>
+        <div class="footer-wipo">
+          <img 
+            src={footer.credits.logo} 
+            alt="WIPO Logo"
+            width="300"
+            height="231"
+            loading="lazy"
+          />
+        </div>
+      </div>
+      <div class="footer-copyright">
+        <p>{footer.copyright}</p>
+      </div>
+    </footer>
+
+    <style>
+      /* Header Styles */
+      .header {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 999;
+        background: linear-gradient(180deg, rgba(0, 0, 0, 0.36) 0%, rgba(0, 0, 0, 0) 100%);
+        padding: 20px;
+      }
+
+      .header-container {
+        display: flex;
+        justify-content: center;
+        gap: 120px;
+        max-width: 1290px;
+        margin: 0 auto;
+      }
+
+      .header-link {
+        font-family: var(--font-primary);
+        font-weight: var(--font-weight-semibold);
+        color: var(--color-white);
+        font-size: 1rem;
+      }
+
+      .header-logo img {
+        max-width: 80%;
+        height: auto;
+      }
+
+      @media (max-width: 767px) {
+        .header {
+          padding: 10px;
+        }
+
+        .header-container {
+          gap: 0;
+          justify-content: space-between;
+        }
+
+        .header-link {
+          font-size: 12px;
+          max-width: 119px;
+          text-align: center;
+        }
+
+        .header-logo img {
+          width: 76%;
+          max-width: 73px;
+        }
+      }
+
+      /* Hero Styles */
+      .hero {
+        position: relative;
+        min-height: 98vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+      }
+
+      .hero-video {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: 1;
+      }
+
+      .hero-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.1);
+        z-index: 2;
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 3;
+        text-align: center;
+        padding: 0 7%;
+      }
+
+      .spacer {
+        height: 100px;
+      }
+
+      .hero-title {
+        padding-right: 7%;
+        padding-left: 7%;
+        margin-bottom: 0.5rem;
+      }
+
+      .hero-subtitle {
+        font-family: var(--font-primary);
+        font-weight: var(--font-weight-semibold);
+        color: var(--color-white);
+        font-size: clamp(1.3rem, 3vw, 3rem);
+        margin-bottom: 1rem;
+      }
+
+      .hero-description {
+        font-family: var(--font-primary);
+        font-size: clamp(1rem, 1.8vw, 1.6rem);
+        font-weight: var(--font-weight-regular);
+        text-shadow: 0px 0px 10px rgba(0, 0, 0, 0.3);
+        color: var(--color-white);
+        max-width: 800px;
+        margin: 0 auto;
+        padding-right: 7%;
+        padding-left: 7%;
+      }
+
+      .hero-shape {
+        position: absolute;
+        bottom: -1px;
+        left: 0;
+        width: 100%;
+        height: 120px;
+        z-index: 4;
+      }
+
+      .hero-shape path {
+        fill: #C9B89C;
+      }
+
+      @media (max-width: 767px) {
+        .hero-description {
+          padding: 0 16%;
+        }
+      }
+
+      /* Section Styles */
+      .section {
+        padding: 7%;
+        min-height: 600px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .section-beige {
+        background-color: #C9B89C;
+      }
+
+      .section-content {
+        max-width: 620px;
+        width: 100%;
+      }
+
+      .section-heading {
+        text-align: center;
+        margin-bottom: 2rem;
+      }
+
+      .section-heading-white {
+        color: var(--color-white);
+      }
+
+      .section-text {
+        text-align: center;
+        color: var(--color-primary);
+      }
+
+      .section-text-white {
+        color: var(--color-white);
+      }
+
+      .section-text p {
+        line-height: 1.8;
+      }
+
+      .section-subheading {
+        text-align: center;
+        margin-bottom: 1rem;
+      }
+
+      .divider {
+        width: 52%;
+        height: 1px;
+        background-color: var(--color-primary);
+        margin: 15px auto;
+      }
+
+      .section-image {
+        margin-top: 2rem;
+        text-align: center;
+      }
+
+      .section-image img {
+        max-width: 100%;
+        height: auto;
+      }
+
+      /* Video Section */
+      .section-video {
+        background-color: #C9B89C;
+        padding: 0;
+      }
+
+      .video-container {
+        max-width: 920px;
+        width: 100%;
+      }
+
+      .video-frame {
+        border: 10px solid var(--color-white);
+        border-radius: 12px;
+        margin: -80px 0 0 0;
+        position: relative;
+        z-index: 5;
+      }
+
+      .video-frame iframe {
+        width: 100%;
+        aspect-ratio: 16/9;
+        border: none;
+        border-radius: 12px;
+        display: block;
+      }
+
+      /* Image Background Section */
+      .section-image-bg {
+        background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(33, 41, 24, 1) 100%), 
+                    url('/images/tolga-biskra.webp') center/cover;
+        min-height: 840px;
+        position: relative;
+        display: flex;
+        align-items: flex-end;
+        padding-bottom: 13%;
+      }
+
+      .section-shape-top,
+      .section-shape-bottom {
+        position: absolute;
+        left: 0;
+        width: 100%;
+        height: 120px;
+        z-index: 1;
+      }
+
+      .section-shape-top {
+        top: -1px;
+        transform: scaleY(-1);
+      }
+
+      .section-shape-bottom {
+        bottom: -1px;
+      }
+
+      .section-shape-top path,
+      .section-shape-bottom path {
+        fill: #C9B89C;
+      }
+
+      @media (max-width: 767px) {
+        .section {
+          padding: 12% 6%;
+          min-height: 700px;
+        }
+
+        .section-image-bg {
+          padding-bottom: 13%;
+          padding-left: 8%;
+          padding-right: 8%;
+        }
+      }
+
+      /* Footer Styles */
+      .footer {
+        background-color: var(--color-primary);
+        position: relative;
+      }
+
+      .footer-shape-top {
+        position: absolute;
+        top: -1px;
+        left: 0;
+        width: 100%;
+        height: 120px;
+        transform: scaleY(-1);
+      }
+
+      .footer-shape-top path {
+        fill: #C9B89C;
+      }
+
+      .footer-content {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0;
+        min-height: 600px;
+        padding-top: 100px;
+      }
+
+      .footer-logo {
+        flex: 0 0 25%;
+        text-align: center;
+      }
+
+      .footer-logo img {
+        opacity: 0.6;
+        max-width: 100%;
+        height: auto;
+      }
+
+      .footer-association,
+      .footer-credits {
+        flex: 1;
+        padding: 3%;
+        color: var(--color-secondary);
+      }
+
+      .footer-association {
+        max-width: 39%;
+      }
+
+      .footer-credits {
+        max-width: 35%;
+      }
+
+      .footer-title {
+        font-family: var(--font-primary);
+        font-weight: var(--font-weight-semibold);
+        text-transform: uppercase;
+        border-bottom: 1px solid var(--color-secondary);
+        padding-bottom: 1rem;
+        margin-bottom: 1rem;
+      }
+
+      .footer-address {
+        font-family: var(--font-primary);
+        font-weight: var(--font-weight-regular);
+      }
+
+      .footer-wipo {
+        flex: 0 0 25%;
+        text-align: left;
+      }
+
+      .footer-wipo img {
+        opacity: 0.6;
+        width: 66%;
+        height: auto;
+      }
+
+      .footer-copyright {
+        background-color: var(--color-bg-dark);
+        min-height: 80px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+      }
+
+      .footer-copyright p {
+        font-family: var(--font-primary);
+        font-weight: var(--font-weight-regular);
+        color: var(--color-secondary);
+        font-size: 1rem;
+      }
+
+      @media (max-width: 1024px) {
+        .footer-content {
+          flex-direction: column;
+          padding: 100px 0;
+        }
+
+        .footer-logo,
+        .footer-association,
+        .footer-credits,
+        .footer-wipo {
+          flex: 1;
+          max-width: 100%;
+        }
+
+        .footer-logo img {
+          width: 100%;
+        }
+      }
+
+      @media (max-width: 767px) {
+        .footer-content {
+          padding: 22px;
+        }
+
+        .footer-logo {
+          margin: 24% 6% 12% 6%;
+        }
+
+        .footer-logo img {
+          width: 51%;
+        }
+
+        .footer-wipo img {
+          width: 66%;
+        }
+
+        .footer-copyright p {
+          font-size: 12px;
+        }
+      }
+    </style>
+
+    <script>
+      // Add fade-in-up animation on scroll
+      const observerOptions = {
+        root: null,
+        rootMargin: '0px',
+        threshold: 0.1
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.style.opacity = '1';
+            entry.target.style.animation = 'fadeInUp 0.8s ease-out forwards';
+          }
+        });
+      }, observerOptions);
+
+      document.querySelectorAll('.fade-in-up').forEach(el => {
+        observer.observe(el);
+      });
+    </script>
+  </body>
 </html>
