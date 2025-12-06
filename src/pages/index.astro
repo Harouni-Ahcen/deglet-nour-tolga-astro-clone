@@ -568,7 +568,7 @@ const { header, hero, sections, footer } = siteContent;
     </style>
 
     <script>
-      // Add fade-in-up animation on scroll
+      // Add fade-in-up animation on scroll (matches original website behavior)
       const observerOptions = {
         root: null,
         rootMargin: '0px',
@@ -578,12 +578,15 @@ const { header, hero, sections, footer } = siteContent;
       const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
           if (entry.isIntersecting) {
-            entry.target.style.opacity = '1';
-            entry.target.style.animation = 'fadeInUp 0.8s ease-out forwards';
+            // Add 'animated' class when element becomes visible
+            entry.target.classList.add('animated');
+            // Optional: stop observing after animation triggers
+            observer.unobserve(entry.target);
           }
         });
       }, observerOptions);
 
+      // Observe all elements with fade-in-up class
       document.querySelectorAll('.fade-in-up').forEach(el => {
         observer.observe(el);
       });

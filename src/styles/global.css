@@ -89,19 +89,22 @@ a:hover {
 
 /* Animations */
 @keyframes fadeInUp {
-  from {
+  0% {
     opacity: 0;
-    transform: translateY(30px);
+    transform: translate3d(0px, 100%, 0px);
   }
-  to {
+  100% {
     opacity: 1;
-    transform: translateY(0);
+    transform: none;
   }
 }
 
 .fade-in-up {
-  animation: fadeInUp 0.8s ease-out forwards;
   opacity: 0;
+}
+
+.fade-in-up.animated {
+  animation: fadeInUp 1.25s ease-out forwards;
 }
 
 /* Responsive breakpoints */
